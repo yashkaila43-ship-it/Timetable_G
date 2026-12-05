@@ -667,7 +667,7 @@ body{overflow-x:clip}
     svg.setAttribute('viewBox','0 0 24 24');
     [t,a].forEach(function(c){c.setAttribute('cx','12');c.setAttribute('cy','12');c.setAttribute('r','9')});
     t.setAttribute('class','trk');a.setAttribute('class','arc');
-    a.style.strokeDashoffset=(CIRC*(1-Math.min(n,CT[c]||n)/(CT[c]||n))).toFixed(2);
+    a.style.strokeDashoffset=(CIRC*(1-Math.min(n,TOTAL)/TOTAL)).toFixed(2);
     svg.appendChild(t);svg.appendChild(a);return svg}
   function updDone(){
     [].forEach.call(document.querySelectorAll('.sess'),function(se){
@@ -677,7 +677,7 @@ body{overflow-x:clip}
         if(td&&td.dataset.slot!==undefined)n=ORD[td.dataset.date+'|'+SLOTS[+td.dataset.slot].split('–')[0]+'|'+c]||0;
         else if(day){var t=se.querySelector('.t'),st=((t&&t.dataset.raw)||'').split('–')[0];n=ORD[day.dataset.date+'|'+st+'|'+c]||0}
       }
-      if(n){d.appendChild(ring(n,c));d.dataset.n=n;d.title='Session '+n+' of '+(CT[c]||n);d.setAttribute('role','img');d.removeAttribute('aria-hidden');d.setAttribute('aria-label','Session '+n+' of '+(CT[c]||n))}});
+      if(n){d.appendChild(ring(n,c));d.dataset.n=n;d.title='Session '+n+' of '+TOTAL;d.setAttribute('role','img');d.removeAttribute('aria-hidden');d.setAttribute('aria-label','Session '+n+' of '+TOTAL)}});
   }
   function mins(s){var a=s.split(':');return +a[0]*60+ +a[1]}
   /* Which day the Today button points at: today until the last lecture ends + 30 min, then tomorrow until midnight */
